@@ -1,0 +1,34 @@
+<div class="min-h-screen">
+  <header class="sticky top-0 z-20 border-b border-slate-200 bg-[#f6f7f2]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <a routerLink="/dashboard" class="flex items-center gap-3 font-bold text-ink">
+        <span class="grid h-9 w-9 place-items-center rounded-lg bg-mint text-white">LMS</span>
+        <span>Loan Management</span>
+      </a>
+
+      <nav class="hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" *ngIf="isAuthenticated$ | async">
+        <ng-container *ngIf="role$ | async as role">
+          <a routerLink="/dashboard" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Overview</a>
+          <a *ngIf="role === 'borrower' || role === 'admin'" routerLink="/borrower/application" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Application</a>
+          <a *ngIf="role === 'sales' || role === 'admin'" routerLink="/dashboard/sales" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Sales</a>
+          <a *ngIf="role === 'sanction' || role === 'admin'" routerLink="/dashboard/sanction" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Sanction</a>
+          <a *ngIf="role === 'disbursement' || role === 'admin'" routerLink="/dashboard/disbursement" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Disbursement</a>
+          <a *ngIf="role === 'collection' || role === 'admin'" routerLink="/dashboard/collection" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Collection</a>
+          <a *ngIf="role === 'admin'" routerLink="/dashboard/admin" routerLinkActive="text-ink bg-white shadow-sm" class="rounded-lg px-3 py-2">Admin</a>
+        </ng-container>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:inline" *ngIf="role$ | async as role">{{ role }}</span>
+        <button class="btn-secondary" type="button" *ngIf="isAuthenticated$ | async; else loginLink" (click)="logout()">Logout</button>
+        <ng-template #loginLink>
+          <a routerLink="/login" class="btn-primary">Login</a>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6">
+    <router-outlet></router-outlet>
+  </main>
+</div>

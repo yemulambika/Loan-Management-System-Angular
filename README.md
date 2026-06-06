@@ -1,6 +1,6 @@
 # Loan Management System
 
-Full-stack Loan Management System built with Next.js, TypeScript, Express, MongoDB, JWT auth, and role-based dashboards.
+Full-stack Loan Management System built with Angular 20, TypeScript, RxJS, NgRx, Angular Material, Tailwind CSS, Express, MongoDB, JWT auth, and REST APIs.
 
 ## Features
 
@@ -12,6 +12,12 @@ Full-stack Loan Management System built with Next.js, TypeScript, Express, Mongo
 - Role-based access control on frontend and backend
 - Payment recording with unique UTR validation
 - Auto-close loan when repayment is complete
+- Borrower loan application journey with BRE validation
+- Salary slip upload, loan configuration, and live repayment calculation
+- Sales, Sanction, Disbursement, Collection, and Admin dashboards
+- Dashboard analytics
+- Lazy-loaded Angular routes with route guards
+- Responsive Tailwind CSS layouts
 
 ## Setup
 
@@ -30,12 +36,19 @@ Update `server/.env` with your MongoDB URL and JWT secret.
 ### Frontend
 
 ```bash
-cd client/client
+cd client/angular-client
 npm install
-npm run dev
+npm start
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:4200`. The Angular app expects the backend API at `http://localhost:5000/api`.
+
+You can also run the Angular frontend from the repository root:
+
+```bash
+npm run install:client
+npm start
+```
 
 ## Seeded Login Credentials
 
@@ -68,8 +81,13 @@ Password@123
 ## Useful Commands
 
 ```bash
-cd client/client
-npm run lint
+cd client/angular-client
+npm run build
+```
+
+Or from the repository root:
+
+```bash
 npm run build
 ```
 

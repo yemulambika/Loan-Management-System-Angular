@@ -1,0 +1,16 @@
+{
+  "name": "loan-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:client": "npm install --prefix client/angular-client",
+    "install:server": "npm install --prefix server",
+    "install:all": "npm run install:client && npm run install:server",
+    "start": "npm start --prefix client/angular-client",
+    "start:client": "npm start --prefix client/angular-client",
+    "start:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client/angular-client",
+    "build:client": "npm run build --prefix client/angular-client",
+    "build:server": "npm run build --prefix server"
+  }
+}

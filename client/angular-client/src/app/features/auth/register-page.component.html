@@ -1,0 +1,51 @@
+<section class="grid min-h-[calc(100vh-96px)] items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+  <form class="rounded-lg border border-slate-200 bg-white p-6 shadow-soft" [formGroup]="form" (ngSubmit)="register()">
+    <p class="text-sm font-bold uppercase tracking-[0.18em] text-mint">Sign Up</p>
+    <h1 class="mt-2 text-3xl font-black text-ink">Create your account</h1>
+    <p class="mt-2 text-sm text-slate-500">Register first, then sign in with your email and password.</p>
+
+    <label class="mt-6 block text-sm font-semibold text-slate-700">
+      Full name
+      <input class="form-field mt-2" formControlName="name">
+    </label>
+
+    <label class="mt-4 block text-sm font-semibold text-slate-700">
+      Email
+      <input class="form-field mt-2" type="email" formControlName="email">
+    </label>
+
+    <label class="mt-4 block text-sm font-semibold text-slate-700">
+      Password
+      <input class="form-field mt-2" type="password" formControlName="password">
+      <p class="mt-2 text-xs text-red-600" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+        Password is required and must be at least 5 characters.
+      </p>
+    </label>
+
+    <label class="mt-4 block text-sm font-semibold text-slate-700">
+      Role
+      <select class="form-field mt-2" formControlName="role">
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+    </label>
+
+    <p class="mt-4 rounded-lg bg-coral/10 px-3 py-2 text-sm font-semibold text-coral" *ngIf="error$ | async as error">{{ error }}</p>
+
+    <button class="btn-primary mt-6 w-full" type="submit" [disabled]="(loading$ | async) || form.invalid">
+      {{ (loading$ | async) ? "Creating account..." : "Create account" }}
+    </button>
+
+    <p class="mt-5 text-center text-sm text-slate-500">
+      Already registered?
+      <a routerLink="/login" class="font-bold text-sky">Sign in</a>
+    </p>
+  </form>
+
+  <div class="max-w-2xl">
+    <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-coral">Loan Management System</p>
+    <h2 class="text-4xl font-black leading-tight text-ink md:text-6xl">Create your account to manage loans</h2>
+    <p class="mt-5 max-w-xl text-lg leading-8 text-slate-600">
+      Register as a borrower or staff member to access the loan workflow, approve applications, manage disbursement stages, and view your role-specific dashboard.
+    </p>
+  </div>
+</section>

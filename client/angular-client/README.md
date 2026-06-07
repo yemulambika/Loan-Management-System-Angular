@@ -24,4 +24,4 @@ npm install
 npm start
 ```
 
-The Angular app expects the backend at `http://localhost:5000/api`.
+The Angular app expects the backend at `https://loan-management-system-angular-1.onrender.com/api`.

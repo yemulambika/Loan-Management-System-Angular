@@ -41,7 +41,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200`. The Angular app expects the backend API at `http://localhost:5000/api`.
+Open `http://localhost:4200`. The Angular app expects the backend API at `https://loan-management-system-angular-1.onrender.com/api`.
 
 You can also run the Angular frontend from the repository root:
 

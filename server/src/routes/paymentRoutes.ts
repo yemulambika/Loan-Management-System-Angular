@@ -13,7 +13,7 @@ const router = express.Router();
 router.post(
   "/add",
   authMiddleware,
-  roleMiddleware(["collection", "admin"]),
+  roleMiddleware(["collection", "admin", "borrower"]),
   addPayment
 );
 

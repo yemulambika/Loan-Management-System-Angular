@@ -29,9 +29,9 @@ const app = express();
 const isOriginAllowed = (origin: string | undefined) => {
   if (!origin) return true; // Allow requests with no origin (like mobile apps)
 
-  // Allow localhost
-  if (origin.startsWith("http://localhost:")) return true;
-  if (origin.startsWith("http://127.0.0.1:")) return true;
+  // Allow localhost (with or without port)
+  if (origin === "http://localhost" || origin.startsWith("http://localhost:")) return true;
+  if (origin === "http://127.0.0.1" || origin.startsWith("http://127.0.0.1:")) return true;
 
   // Allow ALL Vercel deployments (*.vercel.app)
   if (origin.includes("vercel.app")) return true;

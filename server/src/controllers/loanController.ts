@@ -90,7 +90,7 @@ export const applyLoan = async (
 
     res.json(loan);
   } catch (error) {
-    res.status(500).json(error);
+    res.status(500).json({ message: "Internal server error", error });
   }
 };
 export const getPendingLoans = async (

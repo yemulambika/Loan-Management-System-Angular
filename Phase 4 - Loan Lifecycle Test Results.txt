@@ -1,0 +1,11 @@
+﻿=== LOGGED IN AS BORROWER ===
+✗ Personal Details: Failed - The remote server returned an error: (500) Internal Server Error.
+✓ Get My Loan: 200 - Status: 
+✓ Get All My Loans: 200 - Found 0 loans
+✓ Admin Logged In: Token obtained
+=== ADMIN OPERATIONS ===
+✓ Get Pending Loans: 200 - Found 0 pending loans
+✓ Get Follow-ups: 200 - Found 0 loans
+✓ Get Sanctioned Loans: 200 - Found 0 loans
+✓ Get Disbursed Loans: 200 - Found 1 loans
+✓ Dashboard Stats: 200 - Total Loans: 1, Active: 1

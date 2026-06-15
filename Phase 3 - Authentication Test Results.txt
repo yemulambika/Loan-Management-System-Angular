@@ -1,0 +1,8 @@
+﻿✓ Backend Health Check: 200 OK - Loan Management API Running
+✓ User Registration: 201 Created
+✓ User Login: 200 - Token received (length: 195)
+✓ Protected Endpoint: 200 - Access granted
+✓ Unauthorized Access Blocked: 401 Unauthorized (expected)
+✗ Invalid Password Error: {"message":"Invalid Credentials"}
+✓ Duplicate Email Rejected: 400 Bad Request (expected)
+✓ JWT Token Structure: Valid (expires in 168 hours)
